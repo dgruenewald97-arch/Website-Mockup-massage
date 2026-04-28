@@ -1,0 +1,14 @@
+# Secrets – niemals committen
+.env
+.env.local
+*.env
+
+# Claude Code lokale Settings
+.claude/settings.local.json
+
+# Generierte Newsletter (optional, entfernen wenn du sie versionieren willst)
+output/*.html
+
+# OS
+.DS_Store
+Thumbs.db
