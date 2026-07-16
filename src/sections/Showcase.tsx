@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionShell } from "./SectionShell";
+import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import {
   AromaMark,
   CranioMark,
@@ -101,15 +102,22 @@ export function Showcase() {
           ))}
         </div>
 
-        <div ref={panelsRef} className="relative hidden min-h-[280px] md:block">
+        <div ref={panelsRef} className="relative hidden min-h-[340px] md:block">
           {SERVICES.map((service) => (
             <div
               key={service.name}
               data-panel
-              className="absolute inset-0 flex flex-col justify-center gap-8 opacity-0 transition-opacity duration-500"
+              className="absolute inset-0 flex flex-col justify-center gap-6 opacity-0 transition-opacity duration-500"
             >
-              <div className="h-40 w-40 text-showcase-accent">
-                <service.Mark />
+              <div className="relative w-48">
+                <ImagePlaceholder
+                  label={`Foto: ${service.name}`}
+                  tone="showcase"
+                  className="aspect-[4/5]"
+                />
+                <div className="absolute -bottom-4 -right-4 flex h-16 w-16 items-center justify-center rounded-full bg-showcase-base p-3 text-showcase-accent ring-1 ring-showcase-type/15">
+                  <service.Mark />
+                </div>
               </div>
               <p className="max-w-sm text-body-lg text-showcase-type/85">{service.desc}</p>
             </div>

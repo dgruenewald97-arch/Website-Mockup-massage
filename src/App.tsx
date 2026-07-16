@@ -3,6 +3,7 @@ import { Hero } from "./sections/Hero";
 import { Statement } from "./sections/Statement";
 import { Showcase } from "./sections/Showcase";
 import { Values } from "./sections/Values";
+import { About } from "./sections/About";
 import { Closing } from "./sections/Closing";
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
         <Statement />
         <Showcase />
         <Values />
+        <About />
         <Closing />
       </main>
     </SmoothScrollProvider>

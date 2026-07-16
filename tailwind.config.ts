@@ -1,37 +1,39 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Macht eine auf "-rgb" endende CSS-Variable (Leerzeichen-getrennte Kanäle)
+ * für Tailwinds /Opacity-Modifier nutzbar, z.B. text-hero-type/70.
+ * Ein reiner Hex-String in var() reicht dafür nicht – Tailwind muss die
+ * Kanäle selbst in rgb(... / <alpha-value>) einsetzen können.
+ */
+function withOpacity(cssVar: string) {
+  return ({ opacityValue }: { opacityValue?: string }) =>
+    opacityValue === undefined
+      ? `rgb(var(${cssVar}))`
+      : `rgb(var(${cssVar}) / ${opacityValue})`;
+}
+
+function tone(name: string) {
+  return {
+    base: withOpacity(`--color-${name}-base-rgb`),
+    accent: withOpacity(`--color-${name}-accent-rgb`),
+    type: withOpacity(`--color-${name}-type-rgb`),
+  };
+}
+
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "var(--color-ink)",
-        paper: "var(--color-paper)",
-        hero: {
-          base: "var(--color-hero-base)",
-          accent: "var(--color-hero-accent)",
-          type: "var(--color-hero-type)",
-        },
-        statement: {
-          base: "var(--color-statement-base)",
-          accent: "var(--color-statement-accent)",
-          type: "var(--color-statement-type)",
-        },
-        showcase: {
-          base: "var(--color-showcase-base)",
-          accent: "var(--color-showcase-accent)",
-          type: "var(--color-showcase-type)",
-        },
-        values: {
-          base: "var(--color-values-base)",
-          accent: "var(--color-values-accent)",
-          type: "var(--color-values-type)",
-        },
-        closing: {
-          base: "var(--color-closing-base)",
-          accent: "var(--color-closing-accent)",
-          type: "var(--color-closing-type)",
-        },
+        ink: withOpacity("--color-ink-rgb"),
+        paper: withOpacity("--color-paper-rgb"),
+        hero: tone("hero"),
+        statement: tone("statement"),
+        showcase: tone("showcase"),
+        values: tone("values"),
+        about: tone("about"),
+        closing: tone("closing"),
       },
       fontFamily: {
         display: ["var(--font-display)"],

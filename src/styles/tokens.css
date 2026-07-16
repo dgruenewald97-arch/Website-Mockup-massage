@@ -3,37 +3,68 @@
   Jede Section hat ihr eigenes Farbset (dunkler Basiston + Signalakzent +
   helle Typo-Farbe). Nichts davon wird hartcodiert in Komponenten verwendet –
   ausschließlich über tailwind.config.ts referenziert.
+
+  Jede Farbe existiert zweimal: als Hex-Wert (für direkte CSS-/JS-Nutzung,
+  z.B. Three.js-Materialien oder ::selection) und als Leerzeichen-getrennte
+  RGB-Kanäle "-rgb" (das braucht Tailwind, um /Opacity-Modifier wie
+  "text-hero-type/70" aus einer CSS-Variable heraus aufzulösen – mit einem
+  reinen Hex-String in var() kann Tailwind das nicht berechnen).
 */
 
 :root {
   /* Shared neutrals */
   --color-ink: #0a0806;
+  --color-ink-rgb: 10 8 6;
   --color-paper: #f5ede3;
+  --color-paper-rgb: 245 237 227;
 
   /* Section 1 – Hero: warmes Kohle/Ember */
   --color-hero-base: #14100d;
+  --color-hero-base-rgb: 20 16 13;
   --color-hero-accent: #e8542c;
+  --color-hero-accent-rgb: 232 84 44;
   --color-hero-type: #f5ede3;
+  --color-hero-type-rgb: 245 237 227;
 
   /* Section 2 – Statement: Moos/Lime */
   --color-statement-base: #10160f;
+  --color-statement-base-rgb: 16 22 15;
   --color-statement-accent: #c6ff4e;
+  --color-statement-accent-rgb: 198 255 78;
   --color-statement-type: #f2f5e9;
+  --color-statement-type-rgb: 242 245 233;
 
   /* Section 3 – Showcase: Ton/Gold */
   --color-showcase-base: #1c120d;
+  --color-showcase-base-rgb: 28 18 13;
   --color-showcase-accent: #e8b04b;
+  --color-showcase-accent-rgb: 232 176 75;
   --color-showcase-type: #f7ecdd;
+  --color-showcase-type-rgb: 247 236 221;
 
   /* Section 4 – Values: Tinte/Lilac */
   --color-values-base: #150d18;
+  --color-values-base-rgb: 21 13 24;
   --color-values-accent: #b98cff;
+  --color-values-accent-rgb: 185 140 255;
   --color-values-type: #f1e9f5;
+  --color-values-type-rgb: 241 233 245;
 
-  /* Section 5 – Closing: Kohle/Ember (Bookend zu Hero) */
+  /* Section 5 – Über mich: Wein/Koralle */
+  --color-about-base: #1a0f12;
+  --color-about-base-rgb: 26 15 18;
+  --color-about-accent: #ff9466;
+  --color-about-accent-rgb: 255 148 102;
+  --color-about-type: #f7ece6;
+  --color-about-type-rgb: 247 236 230;
+
+  /* Section 6 – Closing: Kohle/Ember (Bookend zu Hero) */
   --color-closing-base: #0a0806;
+  --color-closing-base-rgb: 10 8 6;
   --color-closing-accent: #e8542c;
+  --color-closing-accent-rgb: 232 84 44;
   --color-closing-type: #f5ede3;
+  --color-closing-type-rgb: 245 237 227;
 
   /* Type-Scale */
   --fs-display: clamp(3.5rem, 12vw, 11rem);
