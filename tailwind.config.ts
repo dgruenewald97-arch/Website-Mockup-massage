@@ -38,8 +38,8 @@ export default {
         body: ["var(--font-body)"],
       },
       fontSize: {
-        display: ["var(--fs-display)", { lineHeight: "0.92", letterSpacing: "-0.01em" }],
-        h1: ["var(--fs-h1)", { lineHeight: "0.98" }],
+        display: ["var(--fs-display)", { lineHeight: "1.02", letterSpacing: "-0.01em" }],
+        h1: ["var(--fs-h1)", { lineHeight: "1.05" }],
         h2: ["var(--fs-h2)", { lineHeight: "1.05" }],
         "body-lg": ["var(--fs-body-lg)", { lineHeight: "1.4" }],
         label: ["var(--fs-label)", { lineHeight: "1.2", letterSpacing: "0.08em" }],
