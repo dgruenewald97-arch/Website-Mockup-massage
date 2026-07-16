@@ -1,0 +1,49 @@
+/*
+  Design-Tokens für die GRUND-Landingpage.
+  Jede Section hat ihr eigenes Farbset (dunkler Basiston + Signalakzent +
+  helle Typo-Farbe). Nichts davon wird hartcodiert in Komponenten verwendet –
+  ausschließlich über tailwind.config.ts referenziert.
+*/
+
+:root {
+  /* Shared neutrals */
+  --color-ink: #0a0806;
+  --color-paper: #f5ede3;
+
+  /* Section 1 – Hero: warmes Kohle/Ember */
+  --color-hero-base: #14100d;
+  --color-hero-accent: #e8542c;
+  --color-hero-type: #f5ede3;
+
+  /* Section 2 – Statement: Moos/Lime */
+  --color-statement-base: #10160f;
+  --color-statement-accent: #c6ff4e;
+  --color-statement-type: #f2f5e9;
+
+  /* Section 3 – Showcase: Ton/Gold */
+  --color-showcase-base: #1c120d;
+  --color-showcase-accent: #e8b04b;
+  --color-showcase-type: #f7ecdd;
+
+  /* Section 4 – Values: Tinte/Lilac */
+  --color-values-base: #150d18;
+  --color-values-accent: #b98cff;
+  --color-values-type: #f1e9f5;
+
+  /* Section 5 – Closing: Kohle/Ember (Bookend zu Hero) */
+  --color-closing-base: #0a0806;
+  --color-closing-accent: #e8542c;
+  --color-closing-type: #f5ede3;
+
+  /* Type-Scale */
+  --fs-display: clamp(3.5rem, 12vw, 11rem);
+  --fs-h1: clamp(2.5rem, 6vw, 5rem);
+  --fs-h2: clamp(1.75rem, 3.5vw, 3rem);
+  --fs-body-lg: clamp(1.125rem, 1.6vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-label: 0.8125rem;
+
+  /* Fonts */
+  --font-display: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
